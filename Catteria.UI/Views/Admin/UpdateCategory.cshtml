@@ -1,0 +1,82 @@
+﻿@model CategoryDto
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Editar Categoria";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+
+        <h2 class="page-title mb-1">
+            Editar Categoria
+        </h2>
+
+        <p class="page-subtitle mb-0">
+            Atualize as informações da categoria selecionada.
+        </p>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-6 col-md-8">
+
+            <div class="admin-card">
+
+                <form asp-action="UpdateCategory"
+                      asp-route-id="@Model.Id"
+                      method="post">
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+                            Nome da Categoria
+                        </label>
+
+                        <input name="Name"
+                               class="form-control"
+                               value="@Model.Name"
+                               placeholder="Ex.: Cafés, Doces, Salgados..."
+                               required />
+
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex justify-content-between">
+
+                        <a asp-action="Categories"
+                               class="btn btn-outline-secondary">
+
+                            <i class="bi bi-arrow-left me-1"></i>
+
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary-senac">
+
+                            <i class="bi bi-check-lg me-1"></i>
+
+                            Salvar Alterações
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

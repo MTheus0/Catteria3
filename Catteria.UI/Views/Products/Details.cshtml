@@ -1,0 +1,79 @@
+﻿@model ProductDetailsViewModel
+
+@{
+    ViewData["Title"] = "Detalhes do Produto";
+}
+<div class="product-details-hero py-5 mb-5">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold">@Model.Product.Name</h1>
+        <p class="lead mb-0">Confira os detalhes do seu pedido</p>
+    </div>
+</div>
+<div class="container">
+
+    <div class="row g-5 align-items-center">
+
+        <div class="col-lg-6">
+
+            <div class="product-image-box shadow-sm">
+
+                @if (!string.IsNullOrEmpty(Model.Product.CoverImageUrl))
+                {
+                    <img src="@Model.Product.CoverImageUrl" alt="@Model.Product.Name" />
+                }
+                else
+                {
+                    <div class="product-no-image">
+                        Sem imagem disponível
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="product-info">
+
+                <h2 class="fw-bold mb-3">@Model.Product.Name</h2>
+
+                <p class="text-muted mb-4">
+                    @Model.Product.Description
+                </p>
+
+                <h3 class="product-price mb-4">
+                    R$ @Model.Product.Price.ToString("N2")
+                </h3>
+
+                <div class="d-flex gap-3 flex-wrap">
+
+                    <button class="btn btn-success btn-lg rounded-pill px-4"
+                            onclick="addToCart(
+                        @Model.Product.Id,
+                        '@Model.Product.Name',
+                        @Model.Product.Price.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                        '@Model.Product.CoverImageUrl'
+                        )">
+
+                        <i class="bi bi-cart-plus me-2"></i>
+                        Adicionar ao Carrinho
+
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-catteria-outline btn-lg rounded-pill px-4">
+                        Voltar ao cardápio
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div></div>
+    <br style="clear: both;" />
+    <br />
+    <br />
+    <br />

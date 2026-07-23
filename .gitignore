@@ -1,0 +1,53 @@
+# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# NuGet
+packages/
+*.nupkg
+
+# Entity Framework
+*.db
+*.db-wal
+*.db-shm
+
+# Publicação
+publish/
+
+# Arquivos temporários
+Temp/
+tmp/
+*.tmp
+
+# Configurações locais
+appsettings.Development.json
+
+# Arquivos de cache
+*.cache
+
+# Resultados de teste
+TestResults/
+
+# Arquivos gerados pelo .NET
+project.assets.json
+project.nuget.cache
+
+####
+Catteria.UI/Catteria.UI.csproj.user
+ 
