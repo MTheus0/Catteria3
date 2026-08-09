@@ -1,5 +1,5 @@
 ﻿// =============================================================================
-// SenacGames.Infrastructure - Seed Data (Dados Iniciais)
+// Catteria.Infrastructure - Seed Data (Dados Iniciais)
 // =============================================================================
 // 📌 CONCEITO IMPORTANTE: Seed Data
 // Seed Data são dados iniciais que são inseridos no banco de dados
@@ -19,9 +19,6 @@ using Catteria.Infraestructure.Context;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Catteria.Infraestructure.Identity
 {
@@ -84,90 +81,87 @@ namespace Catteria.Infraestructure.Identity
                 var salgados = await context.Categories.FirstAsync(c => c.Name == "Salgados");
 
                 var products = new List<Product>
+{
+                new Product
                 {
-                    new Product
-                    {
-                        Name = "Sanduiche de Presunto",
-                        Description = "Sanduiche de presunto com presunto Seara",
-                        Price = 10,
-                        CategoryId = sanduiches.Id,
-                        IsFeatured = true,
-                        CoverImageUrl = "https://www.sloopsorvetes.com.br/templates/yootheme/cache/82/Pudim%20de%20Leite%20Condensado-7%203-82f906bc.jpeg",
-                        CreatedAt = DateTime.Now
-
-                    },
-                    new Product
-                    {
-                        Name = "Sorvete de Chocolate",
-                        Description = "Sorvete de Chocolate",
-                        Price = 250,
-                        CategoryId = sobremesas.Id,
-                        IsFeatured = true,
-                        CoverImageUrl = "https://www.sloopsorvetes.com.br/templates/yootheme/cache/82/Pudim%20de%20Leite%20Condensado-7%203-82f906bc.jpeg",
-                        CreatedAt = DateTime.Now
-
-                    },
-                    new Product
-                    {
-                        Name = "Café com chocolate - Mix",
-                        Description = "café batido com chocolate meio amargo",
-                        Price = 350,
-                        CategoryId = cafe.Id,
-                        IsFeatured = true,
-                        CoverImageUrl = "https://www.sloopsorvetes.com.br/templates/yootheme/cache/82/Pudim%20de%20Leite%20Condensado-7%203-82f906bc.jpeg",
-                        CreatedAt = DateTime.Now
-
-                    },
-                    new Product
-                    {
-                        Name = "Cookies",
-                        Description = "Cookies com gotas de chocolate",
-                        Price = 100,
-                        CategoryId = biscoitos.Id,
-                        IsFeatured = false,
-                        CoverImageUrl = "https://www.sloopsorvetes.com.br/templates/yootheme/cache/82/Pudim%20de%20Leite%20Condensado-7%203-82f906bc.jpeg",
-                        CreatedAt = DateTime.Now
-                    },
-                    new Product
-                    {
-                        Name = "Coxinha com catupiry",
-                        Description = "Coxinha com catupiry",
-                        Price = 100,
-                        CategoryId = salgados.Id,
-                        IsFeatured = false,
-                        CoverImageUrl = "https://www.sloopsorvetes.com.br/templates/yootheme/cache/82/Pudim%20de%20Leite%20Condensado-7%203-82f906bc.jpeg",
-                        CreatedAt = DateTime.Now
-                    },
-                    new Product
-                    {
-                        Name = "Chocolate quente",
-                        Description = "Chocolate quente com leite e cacau",
-                        Price = 100,
-                        CategoryId = biscoitos.Id,
-                        IsFeatured = false,
-                        CoverImageUrl = "https://www.sloopsorvetes.com.br/templates/yootheme/cache/82/Pudim%20de%20Leite%20Condensado-7%203-82f906bc.jpeg",
-                        CreatedAt = DateTime.Now
-                    },
-                    new Product
-                    {
-                        Name = "Bolo de morango",
-                        Description = "Bolo de morango com recheio de chocolate",
-                        Price = 10,
-                        CategoryId = bolos.Id,
-                        IsFeatured = true,
-                        CoverImageUrl = "https://www.sloopsorvetes.com.br/templates/yootheme/cache/82/Pudim%20de%20Leite%20Condensado-7%203-82f906bc.jpeg",
-                        CreatedAt = DateTime.Now
-                    },
-                    new Product
-                    {
-                        Name = "Chá de Camomila",
-                        Description = "Chá de Camomila",
-                        Price = 100,
-                        CategoryId = cha.Id,
-                        IsFeatured = true,
-                        CoverImageUrl = "https://www.sloopsorvetes.com.br/templates/yootheme/cache/82/Pudim%20de%20Leite%20Condensado-7%203-82f906bc.jpeg",
-                        CreatedAt = DateTime.Now
-                    }
+                Name = "Sanduíche de Presunto",
+                Description = "Sanduíche natural com presunto fatiado, queijo e pão fresco",
+                Price = 10,
+                CategoryId = sanduiches.Id,
+                IsFeatured = true,
+                CoverImageUrl = "https://placehold.co/400x300/png?text=Sanduiche",
+                CreatedAt = DateTime.Now
+                },
+                new Product
+                {
+                Name = "Sorvete de Chocolate",
+                Description = "Sorvete cremoso de chocolate belga, servido em taça",
+                Price = 250,
+                CategoryId = sobremesas.Id,
+                IsFeatured = true,
+                CoverImageUrl = "https://placehold.co/400x300/png?text=Sorvete",
+                CreatedAt = DateTime.Now
+                },
+                new Product
+                {
+                Name = "Café com Chocolate - Mix",
+                Description = "Café espresso batido com chocolate meio amargo derretido",
+                Price = 350,
+                CategoryId = cafe.Id,
+                IsFeatured = true,
+                CoverImageUrl = "https://placehold.co/400x300/png?text=Cafe",
+                CreatedAt = DateTime.Now
+                },
+                new Product
+                {
+                Name = "Cookies",
+                Description = "Cookies artesanais crocantes com gotas de chocolate",
+                Price = 100,
+                CategoryId = biscoitos.Id,
+                IsFeatured = false,
+                CoverImageUrl = "https://placehold.co/400x300/png?text=Cookies",
+                CreatedAt = DateTime.Now
+                },
+                new Product
+                {
+                Name = "Coxinha com Catupiry",
+                Description = "Coxinha crocante recheada com frango desfiado e catupiry",
+                Price = 100,
+                CategoryId = salgados.Id,
+                IsFeatured = false,
+                CoverImageUrl = "https://placehold.co/400x300/png?text=Coxinha",
+                CreatedAt = DateTime.Now
+                },
+                new Product
+                {
+                Name = "Chocolate Quente",
+                Description = "Chocolate quente cremoso com leite e cacau em pó",
+                Price = 100,
+                CategoryId = biscoitos.Id, // atenção: parece categoria errada, ver nota abaixo
+                IsFeatured = false,
+                CoverImageUrl = "https://placehold.co/400x300/png?text=Chocolate+Quente",
+                CreatedAt = DateTime.Now
+                },
+                new Product
+                {
+                Name = "Bolo de Morango",
+                Description = "Bolo fofinho de morango com recheio de chocolate",
+                Price = 10,
+                CategoryId = bolos.Id,
+                IsFeatured = true,
+                CoverImageUrl = "https://placehold.co/400x300/png?text=Bolo+de+Morango",
+                CreatedAt = DateTime.Now
+                },
+                new Product
+                {
+                Name = "Chá de Camomila",
+                Description = "Chá de camomila natural, ideal para relaxar",
+                Price = 100,
+                CategoryId = cha.Id,
+                IsFeatured = true,
+                CoverImageUrl = "https://placehold.co/400x300/png?text=Cha+de+Camomila",
+                CreatedAt = DateTime.Now
+                }
                 };
 
                 await context.Products.AddRangeAsync(products);
@@ -181,7 +175,7 @@ namespace Catteria.Infraestructure.Identity
             // Roles são papéis que definem o nível de acesso do usuário.
             // Exemplo: "Admin" pode gerenciar produtos, "User" só pode visualizar.
             // =====================================================================
-            if(!await roleManager.RoleExistsAsync("Admin"))
+            if (!await roleManager.RoleExistsAsync("Admin"))
             {
                 await roleManager.CreateAsync(new IdentityRole("Admin"));
             }
@@ -196,7 +190,7 @@ namespace Catteria.Infraestructure.Identity
             var adminEmail = "admin@catteria.com";
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
 
-            if(adminUser == null)
+            if (adminUser == null)
             {
                 adminUser = new IdentityUser
                 {
