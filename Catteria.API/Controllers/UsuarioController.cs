@@ -17,11 +17,15 @@ namespace Catteria.API.Controllers
             _usuarioService = usuarioService;
         }
 
-        [HttpGet("perfis")]
+        /// <summary>
+        /// Retorna a lista de perfis disponíveis.
+        /// GET /api/usuarios/perfis
+        /// </summary>
+        [HttpGet("perfil")]
         public async Task<ActionResult<IEnumerable<string>>> GetPerfis()
         {
-            var usuario = await _usuarioService.GetPerfisAsync();
-            return Ok(usuario);
+            var perfis = await _usuarioService.GetPerfisAsync();
+            return Ok(perfis);
         }
 
         [HttpGet] // GET /api/usuarios
